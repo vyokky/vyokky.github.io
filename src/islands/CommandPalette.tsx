@@ -94,7 +94,7 @@ export default function CommandPalette({ lang = "en" }: { lang?: Lang }) {
       group: "sections",
       title: "NorthCUA",
       sub: lang === "zh" ? "代表项目" : "Featured project",
-      search: "northcua cua beipo 北坡",
+      search: "northcua cua",
       icon: "hash",
       run: () => go("northcua"),
     });

@@ -20,7 +20,7 @@ export const UI = {
     meta: {
       title: "Chaoyun Zhang | Computer-Using Agents | NorthCUA · UFO",
       description:
-        "Chaoyun Zhang (张朝运) - Head of Computer-Using Agents at Beipo, leading NorthCUA; previously Principal Researcher at Microsoft and lead developer of UFO. Research on computer-using agents, GUI agents and AgentOS.",
+        "Chaoyun Zhang (张朝运) - Head of Computer-Using Agents, leading NorthCUA; previously Principal Researcher at Microsoft and lead developer of UFO. Research on computer-using agents, GUI agents and AgentOS.",
     },
   },
   zh: {
@@ -41,7 +41,7 @@ export const UI = {
     meta: {
       title: "张朝运 | 计算机使用智能体 | NorthCUA · UFO",
       description:
-        "张朝运（Chaoyun Zhang），北坡计算机使用智能体（CUA）负责人，主导 NorthCUA；曾任微软首席研究员，UFO 主要开发者。研究方向：计算机使用智能体、GUI 智能体与 AgentOS。",
+        "张朝运（Chaoyun Zhang），计算机使用智能体（CUA）负责人，主导 NorthCUA；曾任微软首席研究员，UFO 主要开发者。研究方向：计算机使用智能体、GUI 智能体与 AgentOS。",
     },
   },
 } as const;
