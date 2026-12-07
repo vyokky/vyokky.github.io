@@ -1,6 +1,7 @@
 ---
-import { BookOpen } from "lucide-react";
+import { Image } from "astro:assets";
 import Section from "../components/Section.astro";
+import cover from "../assets/book-cover.jpg";
 import { UI, type Lang } from "../i18n";
 
 interface Props {
@@ -8,17 +9,27 @@ interface Props {
 }
 const { lang } = Astro.props;
 const zh = lang === "zh";
+const title = "大语言模型 GUI 智能体：人机交互新时代";
 ---
 
 <Section id="books" title={UI[lang].titles.books}>
-  <article class="glow-card surface surface-hover card">
-    <div class="flex items-start gap-4">
-      <div class="hidden rounded-lg bg-accent/10 p-2.5 sm:block">
-        <BookOpen className="text-accent" size={24} />
+  <article class="book-card glow-card surface surface-hover card">
+    <div class="flex flex-col items-center gap-8 sm:flex-row sm:items-center sm:gap-10">
+      <!-- the cover as a small 3D book: front, spine, page block; it turns toward the reader on hover -->
+      <div class="book-scene shrink-0" aria-hidden="true">
+        <div class="book">
+          <div class="book-face book-front">
+            <Image src={cover} alt="" widths={[200, 320, 400]} sizes="160px" class="h-full w-full object-cover" />
+          </div>
+          <div class="book-face book-spine"><span>大语言模型GUI智能体</span></div>
+          <div class="book-face book-pages"></div>
+          <div class="book-face book-top"></div>
+          <div class="book-face book-back"></div>
+        </div>
       </div>
-      <div>
+      <div class="min-w-0">
         <span class="chip">{zh ? "著作 · 2025" : "Book · 2025"}</span>
-        <h3 class="t-h3 mt-4">大语言模型 GUI 智能体：人机交互新时代</h3>
+        <h3 class="t-h3 mt-4">{title}</h3>
         <p class="mt-2 text-[15px] text-gray-600">
           <b class="font-semibold text-gray-900 underline decoration-accent decoration-2 underline-offset-4">张朝运</b>, 秦思, 李立群, 何世林
         </p>
@@ -34,3 +45,127 @@ const zh = lang === "zh";
     </div>
   </article>
 </Section>
+
+<style>
+  /* A book in 3D: --w is the cover width, --d the thickness. Faces are placed round the centre, front at +d/2. */
+  .book-scene {
+    --w: 9rem;
+    --h: calc(var(--w) * 1.41);
+    --d: calc(var(--w) * 0.12);
+    perspective: 1100px;
+    padding: 0.5rem 1.25rem 1.5rem;
+  }
+  @media (min-width: 640px) {
+    .book-scene {
+      --w: 10rem;
+    }
+  }
+  .book {
+    position: relative;
+    width: var(--w);
+    height: var(--h);
+    transform-style: preserve-3d;
+    transform: rotateX(3deg) rotateY(30deg);
+    transition: transform 0.9s var(--ease-out-expo);
+  }
+  /* soft contact shade under the book */
+  .book::after {
+    content: "";
+    position: absolute;
+    left: 6%;
+    right: -4%;
+    bottom: -0.7rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(19 78 70 / 0.3), rgb(19 78 70 / 0));
+    transform: translateZ(calc(var(--d) * -0.5));
+    transition:
+      transform 0.9s var(--ease-out-expo),
+      opacity 0.9s var(--ease-out-expo);
+  }
+  .book-card:hover .book,
+  .book-card:focus-within .book {
+    transform: rotateX(2deg) rotateY(8deg) translateY(-6px);
+  }
+  .book-card:hover .book::after {
+    opacity: 0.7;
+  }
+  .book-face {
+    position: absolute;
+    top: 0;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+  }
+  .book-front {
+    left: 0;
+    width: var(--w);
+    height: var(--h);
+    overflow: hidden;
+    border-radius: 1px 4px 4px 1px;
+    transform: translateZ(calc(var(--d) / 2));
+    background: #fff;
+    box-shadow:
+      0 1px 2px rgb(19 78 70 / 0.12),
+      14px 20px 34px -12px rgb(19 78 70 / 0.45);
+  }
+  /* hinge groove near the spine and a faint gloss across the laminate */
+  .book-front::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgb(0 0 0 / 0.16) 0, rgb(255 255 255 / 0.35) 2.2%, rgb(0 0 0 / 0.06) 4%, transparent 7%),
+      linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.28) 50%, transparent 62%);
+  }
+  .book-spine {
+    left: 0;
+    width: var(--d);
+    height: var(--h);
+    transform-origin: 0 50%;
+    transform: translateZ(calc(var(--d) / -2)) rotateY(-90deg);
+    /* the real spine: a red band on top, the title running down a white strip; shaded as it turns away from the light */
+    background:
+      linear-gradient(90deg, rgb(19 78 70 / 0.16), rgb(19 78 70 / 0.04) 45%, rgb(19 78 70 / 0.14)),
+      linear-gradient(180deg, #d6232f 0 12%, #f7f7f9 12%);
+    display: flex;
+    justify-content: center;
+    padding-top: calc(var(--h) * 0.17);
+    overflow: hidden;
+  }
+  .book-spine span {
+    writing-mode: vertical-rl;
+    font-size: calc(var(--d) * 0.58);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #4a2a8c;
+    white-space: nowrap;
+  }
+  .book-pages {
+    left: calc(var(--w) - var(--d));
+    width: var(--d);
+    height: calc(var(--h) - 4px);
+    top: 2px;
+    transform-origin: 100% 50%;
+    transform: translateZ(calc(var(--d) / -2)) rotateY(90deg);
+    background:
+      repeating-linear-gradient(90deg, #f4f1ea 0 1px, #e7e2d7 1px 2px),
+      #f1ede4;
+  }
+  .book-top {
+    left: 2px;
+    width: calc(var(--w) - 4px);
+    height: var(--d);
+    transform-origin: 50% 0;
+    transform: translateZ(calc(var(--d) / -2)) rotateX(90deg);
+    background: repeating-linear-gradient(0deg, #f4f1ea 0 1px, #e7e2d7 1px 2px);
+  }
+  .book-back {
+    left: 0;
+    width: var(--w);
+    height: var(--h);
+    border-radius: 4px 1px 1px 4px;
+    transform: translateZ(calc(var(--d) / -2)) rotateY(180deg);
+    background: #ece9f2;
+  }
+</style>
