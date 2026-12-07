@@ -1,0 +1,1 @@
+import{t as e}from"./react.C1eXT9gT.js";var t=e();function n(){let e=`(prefers-reduced-motion: reduce)`,[n,r]=(0,t.useState)(()=>typeof window<`u`&&window.matchMedia?.(e).matches);return(0,t.useEffect)(()=>{let t=window.matchMedia?.(e);if(!t)return;let n=()=>r(t.matches);return t.addEventListener?.(`change`,n),()=>t.removeEventListener?.(`change`,n)},[]),n}export{n as t};
