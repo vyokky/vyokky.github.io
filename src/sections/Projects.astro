@@ -178,8 +178,8 @@ const btn = "btn-tonal inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm
         <DotField client:visible className="absolute inset-0 h-full w-full" />
         <div aria-hidden="true" class="absolute -top-28 -right-28 h-80 w-80 rounded-full bg-accent-soft/25 blur-3xl"></div>
 
-        <div class="card relative grid gap-8 md:p-10">
-          <div class="min-w-0 max-w-[48rem]">
+        <div class="card relative grid gap-8 md:p-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
+          <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
               <span class="chip"><span class="pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-accent"></span>{T.ncChip}</span>
               <span class="t-small text-gray-500">{T.ncRole}</span>
@@ -214,8 +214,8 @@ const btn = "btn-tonal inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm
             </div>
           </div>
 
-          <!-- the bar chart from the technical report (Figure 1), full width; phones scroll it sideways -->
-          <figure class="glow-card surface-glass min-w-0 rounded-xl p-3 md:p-5">
+          <!-- the bar chart from the technical report (Figure 1), beside the text; phones scroll it sideways -->
+          <figure class="glow-card surface-glass min-w-0 self-center rounded-xl p-3 md:p-4">
             <div class="-mx-1 max-w-full overflow-x-auto px-1 pb-1">
               <Picture
                 src={ncChart}
@@ -223,18 +223,18 @@ const btn = "btn-tonal inline-flex items-center rounded-lg px-3.5 py-1.5 text-sm
                 fallbackFormat="png"
                 quality={90}
                 widths={[800, 1200, 1700, 2400]}
-                sizes="(min-width: 1152px) 1030px, (min-width: 640px) 90vw, 720px"
+                sizes="(min-width: 1024px) 500px, (min-width: 640px) 90vw, 720px"
                 alt={T.chartAlt}
                 class="h-auto w-full min-w-[45rem] rounded-lg bg-white sm:min-w-0"
               />
             </div>
             <figcaption class="t-caption mt-3 leading-relaxed">
               {T.chartCap}
-              <a href={ncChartFull.src} target="_blank" rel="noopener" class="ml-1 text-accent-ink underline decoration-accent/40 underline-offset-2 hover:decoration-accent">{T.chartFull}</a>
+              <a href={ncChartFull.src} target="_blank" rel="noopener" class="ml-1 whitespace-nowrap text-accent-ink underline decoration-accent/40 underline-offset-2 hover:decoration-accent">{T.chartFull}</a>
             </figcaption>
           </figure>
 
-          <div>
+          <div class="lg:col-span-2">
             <ol class="loop-strip grid grid-cols-1 gap-2 sm:grid-cols-[repeat(3,minmax(0,1fr))_auto] sm:items-center sm:gap-0" aria-label={T.loopAria}>
               {
                 NC_LOOP.map((st, i) => (
